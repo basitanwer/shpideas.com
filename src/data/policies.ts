@@ -106,7 +106,7 @@ export const tockPrivacy: Policy = {
   path: '/tock/privacy',
   title: 'Tock privacy policy',
   description: `What Tock and usetock.com collect, who else handles it, and how to have it removed.`,
-  updated: '2 November 2026',
+  updated: '9 November 2026',
   intro: [
     `This policy covers Tock, the time tracker for the Mac made by ${site.legalName}, which works under the name ${site.name}, and Tock’s website, usetock.com. It says what each collects, who else handles it and how to have it removed. It covers no other product of the company.`,
     'The short version: Tock keeps your time on your Mac, and in your own iCloud if you turn on sync. It has no account, we run no server that holds what you record, and it sends us nothing about how you use it: only one message about your licence when you activate a key on a Mac.',
@@ -252,7 +252,8 @@ export const tockTerms: Policy = {
   path: '/tock/terms',
   title: 'Tock terms',
   description: `The terms under which ${site.name} licenses Tock, its time tracker for the Mac.`,
-  updated,
+  // Its own date since 2026-11-09 (the iCloud line); the refund policy keeps `updated`.
+  updated: '9 November 2026',
   intro: [
     `These are the terms under which ${site.legalName}, which works under the name ${site.name}, lets you use Tock, its time tracker for the Mac. By installing or using Tock you agree to them.`,
   ],
