@@ -14,7 +14,8 @@
  * Written 2026-10-12 from the tock repository's launch documents
  * (SITE-AND-MEASUREMENT section 3, PRICING "Terms", PAYMENTS-PLAN, LAUNCH-
  * CHECKLIST section 7), with the decisions Basit made on 2026-10-13: a
- * 30-day refund window, no sync in 1.0, update checks against usetock.com,
+ * 30-day refund window, no sync in 1.0 (reversed 2026-11-09: 1.0 may ship with
+ * iCloud sync, decided on 23 Nov; see Tock's privacy policy), update checks against usetock.com,
  * crash reports to crash@usetock.com, Delaware law. Revised that day after an outside
  * read of the pages. Not reviewed by a lawyer. What is still to settle is
  * marked OPEN beside its sentence.
@@ -108,7 +109,7 @@ export const tockPrivacy: Policy = {
   updated: '2 November 2026',
   intro: [
     `This policy covers Tock, the time tracker for the Mac made by ${site.legalName}, which works under the name ${site.name}, and Tock’s website, usetock.com. It says what each collects, who else handles it and how to have it removed. It covers no other product of the company.`,
-    'The short version: Tock keeps your time on your Mac. It has no account, we run no server that holds what you record, and it sends us nothing about how you use it: only one message about your licence when you activate a key on a Mac.',
+    'The short version: Tock keeps your time on your Mac, and in your own iCloud if you turn on sync. It has no account, we run no server that holds what you record, and it sends us nothing about how you use it: only one message about your licence when you activate a key on a Mac.',
   ],
   sections: [
     {
@@ -117,7 +118,17 @@ export const tockPrivacy: Policy = {
         'Everything you record in Tock, your clients, projects, to-dos, time, rates and notes, is kept in a database on your Mac. It is not sent to us and we cannot read it.',
         'Tock has no analytics. It does not report what you do in it or how often you open it.',
         'To notice that you have stepped away, Tock asks macOS how long ago the keyboard or mouse was last used. It does not read what you type or what is on your screen.',
-        // Sync is hidden in 1.0. When it ships, say here that a copy goes to the user's private iCloud database, and name Apple below.
+        // iCloud sync, drafted 2026-11-09 for Basit's edit (usetock.com PLAN.md decision 8: sync in 1.0 is
+        // decided on 23 Nov; this is published before the 12 Nov two-Mac test either way, and taken out
+        // again if sync is not in 1.0). From the tock repository: off by default (the Settings switch,
+        // SettingsSystemPage.swift › iCloud); CKSyncEngine on the private database, one zone
+        // (CloudSync.swift); every record type in Resources/CloudKit/Tock.ckdb (companies, projects,
+        // to-dos, time entries, repository links); a deleted zone is uploaded again by any Mac with sync
+        // still on (ADR-0001, "A deleted zone is recreated"), hence "turn sync off on every Mac first".
+        // OPEN, once built (decided 9 Nov, PLAN section 10 item 2): add "Your notes, the names of clients
+        // and projects, and your rates are encrypted with a key only your own Apple devices hold, so
+        // Apple cannot read them either."
+        'If you turn on iCloud sync in Tock’s settings, everything you record in Tock is also kept in your own private iCloud database, so that your Macs signed in to the same Apple Account share it. It is off until you turn it on. That copy is held by Apple under its own privacy policy, in your iCloud account and counted against your iCloud storage. It does not pass through us, and we cannot read it.',
         // The update check (the tock repository's UPDATES-PLAN and UPDATES-DESIGN, decided 2026-10-16): Sparkle fetches the
         // appcast at usetock.com/updates/appcast.xml and downloads archives from download.usetock.com. Check against the build.
         'Tock checks for new versions by fetching a file from usetock.com, and downloads a new version from download.usetock.com when you install it. Like any request to a website, each reaches our host with your IP address and the version of Tock you run. They carry nothing else about you and nothing you have recorded. You can turn the check off in Settings.',
@@ -179,6 +190,7 @@ export const tockPrivacy: Policy = {
           'The order number of a refunded purchase, in Tock’s list: for as long as Tock is updated, since every later version has to refuse that key.',
           'The Macs a licence was activated on: for as long as we sell Tock, or until you ask us to delete yours. We then keep the order number alone, so that we never count that licence again.',
           'Requests to the website: as long as Cloudflare keeps its own logs. We keep none of our own.',
+          'Tock’s copy in your iCloud, if you turned on sync: until you delete it, as “Your choices” says. It is in your account, not ours.',
         ],
       ],
     },
@@ -187,6 +199,7 @@ export const tockPrivacy: Policy = {
       body: [
         [
           'Link and Stripe, for payments, and Apple if you pay with Apple Pay.',
+          'Apple, which holds the copy in your own iCloud if you turn on sync. We have no access to it.',
           'Resend, for the emails we send and the reports Tock sends us, which it keeps for 30 days.',
           'Cloudflare, for the website, its count of visits, and the licence service at buy.usetock.com.',
           // Read from the domain's MX and SPF records and Gomailify's own pages, 2026-10-13. Confirm the Gmail mailbox.
@@ -201,6 +214,9 @@ export const tockPrivacy: Policy = {
       heading: 'Your choices',
       body: [
         'What you record in Tock is already yours: you can export it, edit it and delete it in the app.',
+        // The path seen on macOS 27.0.1 (tock-app THINGS-TO-DO before 94d46dc). OPEN: macOS 14's wording, checked
+        // in the Sonoma VM, before publishing; if it differs, name both.
+        'To remove Tock’s copy from your iCloud, first turn off iCloud sync in Tock on every Mac, since a Mac with sync still on sends its records up again. Then, in System Settings, open iCloud, choose Manage…, then Tock, and Delete from iCloud. The records on each Mac stay where they are.',
         `Write to ${tockSupportEmail} to see, correct or delete what we hold about you: your place on the waitlist, your emails to us, the Macs your licence was activated on, and the record of your purchase where the law lets us delete it.`,
         'Wherever you live, you can ask us for a copy of your data in a form you can take elsewhere, ask us to stop or limit a use of it, and take back a consent you gave, such as your place on the waitlist. You can also complain to the data protection authority of your country.',
       ],
@@ -275,7 +291,7 @@ export const tockTerms: Policy = {
     {
       heading: 'Your data',
       body: [
-        'What you record in Tock is yours and stays on your Mac. We have no copy and cannot restore it, so keep backups.',
+        'What you record in Tock is yours and stays on your Mac, and in your own iCloud if you turn on sync. We have no copy and cannot restore it, so keep backups.',
         'Tock adds up time and money from what you enter. Check its figures before you bill anybody from them.',
       ],
     },
