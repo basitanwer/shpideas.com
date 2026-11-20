@@ -106,7 +106,7 @@ export const tockPrivacy: Policy = {
   path: '/tock/privacy',
   title: 'Tock privacy policy',
   description: `What Tock and usetock.com collect, who else handles it, and how to have it removed.`,
-  updated: '9 November 2026',
+  updated: '20 November 2026',
   intro: [
     `This policy covers Tock, the time tracker for the Mac made by ${site.legalName}, which works under the name ${site.name}, and Tock’s website, usetock.com. It says what each collects, who else handles it and how to have it removed. It covers no other product of the company.`,
     'The short version: Tock keeps your time on your Mac, and in your own iCloud if you turn on sync. It has no account, we run no server that holds what you record, and it sends us nothing about how you use it: only one message about your licence when you activate a key on a Mac.',
@@ -138,6 +138,8 @@ export const tockPrivacy: Policy = {
         `If Tock crashes, it offers to send us a report the next time it opens, and you can send one at any time, with or without a crash, from Report a Problem in its settings or with tock-cli. A report holds macOS’s own record of the crash, with your name, your Mac’s name and the identifiers of your Mac taken out; the versions of Tock and macOS; the model of your Mac; and a note and an address to reply to, if you write them. It never holds what you record in Tock or your licence key. In the app the whole report is shown to you first, and nothing is sent unless you press Send; tock-cli shows it too, and sends only when you, or an agent you run it from, tell it to. It reaches us as an email at ${crashReportEmail}. We use a report to find and fix the fault, and for nothing else.`,
         'Tock checks your licence key on your Mac, and never asks a server whether it works. When you activate a key on a Mac, Tock sends one message to buy.usetock.com: the key, with your name, your email address and the order number in it, and a one-way code for that Mac, which is different for every licence and from which nothing about the Mac can be read. Like any request to a website, it reaches our host with your IP address. If the message cannot be delivered, Tock sends it again later, until our service has taken it. Activating never depends on the answer, and Tock works the same without one. It sends nothing else about your licence. We keep usetock.com for as long as a version of Tock that sends this may run.',
         'The Buy button opens a web address that carries the day of your trial and your version of Tock. The “Not for me” button’s address carries the number of days you used Tock, the day of your trial and the version. Nothing is sent unless you press the button, and nothing else is on the link.',
+        // The "Not for me" form (usetock.com /not-for-me/, NOT_FOR_ME_FORM), published 2026-11-20 before it is switched on.
+        'The “Not for me” button opens a short form on usetock.com. If you send it, we keep your answers (why Tock is not for you, anything you write, and whether you have bought it), the time you sent it, and the three numbers the link carried: the number of days you used Tock, the day of your trial and the version. The form asks nothing about who you are; if you write your name or your address in its text box, that is kept with your answer. If you don’t send it, nothing is kept.',
       ],
     },
     {
@@ -164,7 +166,9 @@ export const tockPrivacy: Policy = {
         // individuals via their IP address, User Agent string, or any other data") and
         // developers.cloudflare.com/web-analytics/about ("does not collect or use your visitors' personal data").
         'usetock.com sets no cookies. To count visits, each page loads one small script from Cloudflare, Cloudflare Web Analytics, which tells Cloudflare the address of the page, the site that linked to it, the kind of browser and how quickly the page loaded. It keeps nothing on your device. Cloudflare says it collects no personal data this way and does not use your IP address or browser to fingerprint you, and we see only totals: how many pages were viewed, and from which sites, countries and kinds of device.',
-        // A count of downloads (SITE-AND-MEASUREMENT section 5) changes this section on the day it is added.
+        // The download count (usetock.com src/worker.ts, COUNT_DOWNLOADS; reference/measurement.md), published 2026-11-20
+        // before it is switched on with the launch pages on 2026-12-01.
+        'When you press the download button on usetock.com, we count the download before your browser fetches the file from download.usetock.com: the day, the version, and where you came from, which is the utm_source tag of the link that brought you, if it had one, or else the name of the outside site that sent you, never the page on it. To keep that through the site, the site’s own links to the download page carry the tag or the site’s name in their address; nothing is stored on your device. The count holds nothing about you: no address, no IP address, nothing about your browser. Updates are not counted.',
         'It is served by Cloudflare, which handles each request, your IP address included, to deliver the page and to keep the site safe from abuse.',
         'When you join the waitlist on usetock.com, we send one email with a link to confirm your address. Until you confirm, we keep no list with your address on it: the link itself carries the address and where you came from, readable by anyone who has the link, and stops working after 7 days. Resend, which delivers that email, keeps its own record of having sent it. When you press the button on the page the link opens, your address is added to our list at Resend, along with whether you offered to beta test.',
         // The sign-up's source: usetock.com's src/worker.ts and docs/marketing/reference/measurement.md, published
@@ -190,6 +194,7 @@ export const tockPrivacy: Policy = {
           'The order number of a refunded purchase, in Tock’s list: for as long as Tock is updated, since every later version has to refuse that key.',
           'The Macs a licence was activated on: for as long as we sell Tock, or until you ask us to delete yours. We then keep the order number alone, so that we never count that licence again.',
           'Requests to the website: as long as Cloudflare keeps its own logs. We keep none of our own.',
+          'The download count and the “Not for me” answers: for as long as we sell Tock. They hold nothing that says who you are.',
           'Tock’s copy in your iCloud, if you turned on sync: until you delete it, as “Your choices” says. It is in your account, not ours.',
         ],
       ],
@@ -201,7 +206,7 @@ export const tockPrivacy: Policy = {
           'Link and Stripe, for payments, and Apple if you pay with Apple Pay.',
           'Apple, which holds the copy in your own iCloud if you turn on sync. We have no access to it.',
           'Resend, for the emails we send and the reports Tock sends us, which it keeps for 30 days.',
-          'Cloudflare, for the website, its count of visits, and the licence service at buy.usetock.com.',
+          'Cloudflare, for the website, its count of visits, the download count and the “Not for me” answers, and the licence service at buy.usetock.com.',
           // Read from the domain's MX and SPF records and Gomailify's own pages, 2026-10-13. Confirm the Gmail mailbox.
           'Gomailify, a service of Mercata Sagl in Switzerland, and Google’s Gmail, for the messages and crash reports you send us. Gomailify passes each message on and deletes its copy within 7 days. The mailbox is at Gmail.',
         ],
@@ -218,6 +223,7 @@ export const tockPrivacy: Policy = {
         // in the Sonoma VM, before publishing; if it differs, name both.
         'To remove Tock’s copy from your iCloud, first turn off iCloud sync in Tock on every Mac, since a Mac with sync still on sends its records up again. Then, in System Settings, open iCloud, choose Manage…, then Tock, and Delete from iCloud. The records on each Mac stay where they are.',
         `Write to ${tockSupportEmail} to see, correct or delete what we hold about you: your place on the waitlist, your emails to us, the Macs your licence was activated on, and the record of your purchase where the law lets us delete it.`,
+        'A “Not for me” answer is kept without anything that says whose it is; tell us what you wrote and roughly when, and we will delete it.',
         'Wherever you live, you can ask us for a copy of your data in a form you can take elsewhere, ask us to stop or limit a use of it, and take back a consent you gave, such as your place on the waitlist. You can also complain to the data protection authority of your country.',
       ],
     },
@@ -234,6 +240,7 @@ export const tockPrivacy: Policy = {
           'Our legitimate interest in answering people who write to us and in keeping the site and the licence service safe from abuse, and in refusing the key of a purchase that was refunded.',
           'Our legitimate interest in knowing how many people visit the website and from where, counted without cookies: the count of visits.',
           'Our legitimate interest in knowing which links bring people to the waitlist: where a sign-up came from.',
+          'Our legitimate interest in knowing how many people download Tock and from where, and why people who tried it don’t buy it: the download count and the “Not for me” answers.',
           'Our legitimate interest in knowing how many Macs a licence is used on, to decide what to build: the Macs a licence was activated on.',
         ],
       ],
