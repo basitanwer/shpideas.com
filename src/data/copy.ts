@@ -24,7 +24,7 @@ export const hero = {
   /** Sits directly under the wordmark. Deliberately one sentence. */
   lede: 'An independent software company.',
   /** The ten-second job: what the company makes. Rendered as its own line. */
-  intro: 'We design, build and maintain our own focused software products. The first, Tock, is approaching launch.',
+  intro: 'We design, build and maintain our own focused software products. The first, Tock, is out now.',
 } as const;
 
 export const firstProduct: Pick<Section, 'id' | 'heading'> = {

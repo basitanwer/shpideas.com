@@ -66,9 +66,9 @@ export const lead: Product = {
   body: [
     'Tock sits in the macOS menu bar and keeps track of what is being worked on right now, how long it has taken today, and what that time is worth. Several timers can run at once, and each project carries its own billing rule — hourly, capped, prepaid, a retainer or a fixed fee — so a report for a client adds up without a spreadsheet.',
     'A command line tool works on the same data as the app, and Claude Code can record the time of its own sessions, kept apart from yours unless you choose to count it.',
-    'Tock is our first product. It is in daily use here and is being prepared for release; it is not available to download yet.',
+    'Tock is our first product. It came out on 2 December 2026: a 14-day free trial, then $39 once.',
   ],
-  status: 'Approaching launch',
+  status: 'Available',
   links: [{ label: 'usetock.com', href: 'https://usetock.com' }],
   image: {
     src: tockReports,

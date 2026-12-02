@@ -31,7 +31,7 @@ export const site = {
   title: 'Ship Ideas — an independent software company',
   /** <meta name="description">. Kept under ~160 characters. */
   description:
-    'Ship Ideas is an independent software company that builds its own products. First up: Tock, a menu bar time tracker for the Mac, approaching launch.',
+    'Ship Ideas is an independent software company that builds its own products. First up: Tock, a menu bar time tracker for the Mac, out now.',
   /** Open Graph / Twitter card image, resolved against `url` at build time. */
   ogImage: '/og.png',
   /** Alt text for the card image. */
